@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV EDA Analyzer</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 CSV EDA Analyzer</h1>
+        <p class="subtitle">Upload your CSV file and instantly generate an Exploratory Data Analysis report!</p>
+
+        <form id="uploadForm" action="/" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv" required>
+            <input type="submit" value="Upload & Analyze">
+        </form>
+
+        <div id="loading" class="hidden">Generating report, please wait... ⏳</div>
+    </div>
+
+    <script>
+        // Show loading message on submit
+        const form = document.getElementById('uploadForm');
+        const loading = document.getElementById('loading');
+
+        form.addEventListener('submit', () => {
+            loading.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
